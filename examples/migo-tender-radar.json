@@ -1,0 +1,30 @@
+{
+  "settings": {
+    "sources": [
+      "TED",
+      "UK_CF"
+    ],
+    "ukLookbackDays": 14,
+    "maxResults": 100,
+    "profiles": [
+      {
+        "name": "IT and software",
+        "cpvPrefixes": [
+          "72"
+        ],
+        "minimumLeadDays": 10
+      },
+      {
+        "name": "Software development in Ireland",
+        "cpvPrefixes": [
+          "722"
+        ],
+        "buyerCountries": [
+          "IRL"
+        ],
+        "minimumLeadDays": 10
+      }
+    ]
+  }
+}
+
