@@ -1,0 +1,481 @@
+[
+  {
+    "name": "migo-data-gate",
+    "actorId": "WDRwLAoBj9ku1WwhA",
+    "title": "Migo Data Gate | JSON Data Quality Validator",
+    "description": "Validate JSON datasets before an AI agent uses them. Check stale timestamps, missing IDs, nulls, duplicates, type mismatches and volume drops. Returns a structured PASS/HOLD data quality report with findings. Deterministic, no scraping or LLM. $0.02 per audit report.",
+    "url": "https://apify.com/national_daystar/migo-data-gate",
+    "inputSchema": {
+      "title": "Migo Data Gate input",
+      "description": "Audit caller-supplied JSON. A PASS only means the declared checks passed; source truth is not independently verified. Use only data you are authorized to process.",
+      "type": "object",
+      "properties": {
+        "policy": {
+          "title": "Data contract",
+          "type": "object",
+          "description": "**REQUIRED** Required: max_age_hours, min_rows, id_field. Optional: required_fields, field_types, expected_ids, allow_explicit_empty, previous_count + max_drop_percent, previous_data_as_of.\nExample values: {\"max_age_hours\":24,\"min_rows\":3,\"id_field\":\"series_id\",\"required_fields\":[\"value\"],\"field_types\":{\"value\":\"number\"},\"expected_ids\":[\"A\",\"B\",\"C\"],\"previous_count\":3,\"max_drop_percent\":20,\"previous_data_as_of\":\"2026-12-27T00:00:00Z\"}",
+          "examples": [
+            {
+              "max_age_hours": 24,
+              "min_rows": 3,
+              "id_field": "series_id",
+              "required_fields": [
+                "value"
+              ],
+              "field_types": {
+                "value": "number"
+              },
+              "expected_ids": [
+                "A",
+                "B",
+                "C"
+              ],
+              "previous_count": 3,
+              "max_drop_percent": 20,
+              "previous_data_as_of": "2026-12-27T00:00:00Z"
+            }
+          ]
+        },
+        "snapshot": {
+          "title": "Retrieved data snapshot",
+          "type": "object",
+          "description": "**REQUIRED** Supply reported http_status, retrieved_at, data_as_of, complete, and rows. Prefilled synthetic demo intentionally fails. Do not submit personal data or secrets.\nExample values: {\"http_status\":200,\"retrieved_at\":\"2026-12-29T00:36:00+09:00\",\"data_as_of\":\"2026-12-25T12:00:00+09:00\",\"complete\":false,\"rows\":[{\"series_id\":\"A\",\"value\":0},{\"series_id\":\"B\",\"value\":null}]}",
+          "examples": [
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-29T00:36:00+09:00",
+              "data_as_of": "2026-12-25T12:00:00+09:00",
+              "complete": false,
+              "rows": [
+                {
+                  "series_id": "A",
+                  "value": 0
+                },
+                {
+                  "series_id": "B",
+                  "value": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "policy",
+        "snapshot"
+      ],
+      "additionalProperties": false
+    },
+    "defaultMaxChargeUsd": 0.02,
+    "timeoutSecs": 60,
+    "memoryMbytes": 256,
+    "pricing": {
+      "model": "PAY_PER_EVENT",
+      "userTier": "FREE",
+      "events": [
+        {
+          "title": "Audit report",
+          "description": "One completed PASS or HOLD data-quality report. Invalid inputs produce no charged dataset item.",
+          "priceUsd": 0.02
+        }
+      ]
+    }
+  },
+  {
+    "name": "migo-table-prep",
+    "actorId": "0iSbjoLptGedqpPsn",
+    "title": "Migo Table Prep | JSON to CSV & Deduplication",
+    "description": "Clean and transform JSON rows for AI agents: rename and map columns, filter data, remove identical duplicates and detect conflicting keys or missing fields. Export clean JSON and formula-escaped CSV with row counts. No scraping or LLM. $0.005 per preparation report.",
+    "url": "https://apify.com/national_daystar/migo-table-prep",
+    "inputSchema": {
+      "title": "Migo Table Prep input",
+      "type": "object",
+      "properties": {
+        "table": {
+          "title": "Input table",
+          "type": "object",
+          "description": "**REQUIRED** Object containing rows, an array of JSON objects. Up to 5,000 rows and 1 MiB total input.\nExample values: {\"rows\":[{\"sku\":\"A-01\",\"name\":\"Notebook\",\"price\":3.5,\"inStock\":true},{\"sku\":\"B-02\",\"name\":\"=1+1\",\"price\":5,\"inStock\":true},{\"sku\":\"A-01\",\"name\":\"Notebook\",\"price\":3.5,\"inStock\":true},{\"sku\":\"C-03\",\"name\":\"Pencil\",\"price\":1,\"inStock\":false}]}",
+          "examples": [
+            {
+              "rows": [
+                {
+                  "sku": "A-01",
+                  "name": "Notebook",
+                  "price": 3.5,
+                  "inStock": true
+                },
+                {
+                  "sku": "B-02",
+                  "name": "=1+1",
+                  "price": 5,
+                  "inStock": true
+                },
+                {
+                  "sku": "A-01",
+                  "name": "Notebook",
+                  "price": 3.5,
+                  "inStock": true
+                },
+                {
+                  "sku": "C-03",
+                  "name": "Pencil",
+                  "price": 1,
+                  "inStock": false
+                }
+              ]
+            }
+          ]
+        },
+        "policy": {
+          "title": "Transform policy",
+          "type": "object",
+          "description": "**REQUIRED** Explicit output-to-source columns mapping; optional filters and dedupeBy output column names. Strict missing-field and duplicate-conflict checks; safe CSV is always generated for valid outputs.\nExample values: {\"columns\":{\"item_id\":\"sku\",\"item_name\":\"name\",\"price\":\"price\"},\"filters\":[{\"field\":\"inStock\",\"op\":\"eq\",\"value\":true}],\"dedupeBy\":[\"item_id\"]}",
+          "examples": [
+            {
+              "columns": {
+                "item_id": "sku",
+                "item_name": "name",
+                "price": "price"
+              },
+              "filters": [
+                {
+                  "field": "inStock",
+                  "op": "eq",
+                  "value": true
+                }
+              ],
+              "dedupeBy": [
+                "item_id"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "table",
+        "policy"
+      ]
+    },
+    "defaultMaxChargeUsd": 0.005,
+    "timeoutSecs": 60,
+    "memoryMbytes": 256,
+    "pricing": {
+      "model": "PAY_PER_EVENT",
+      "userTier": "FREE",
+      "events": [
+        {
+          "title": "Preparation report",
+          "description": "One complete OK or HOLD preparation report. Invalid input emits no charged report.",
+          "priceUsd": 0.005
+        }
+      ]
+    }
+  },
+  {
+    "name": "migo-tender-radar",
+    "actorId": "mp8gt0n6VKWzs5esR",
+    "title": "Migo Tender Radar | EU & UK Public Tenders",
+    "description": "Find public procurement opportunities from EU TED and UK Contracts Finder. Filter government tenders by CPV, buyer country and lead time; compare snapshots to identify new notices. Get a structured, source-linked shortlist for sales agents. $0.05 per tender report.",
+    "url": "https://apify.com/national_daystar/migo-tender-radar",
+    "inputSchema": {
+      "title": "Tender Radar input",
+      "type": "object",
+      "properties": {
+        "settings": {
+          "title": "Tender monitoring configuration",
+          "type": "object",
+          "description": "**REQUIRED** 1?4 profiles with name, cpvPrefixes, optional buyerCountries, titleAny and minimumLeadDays. Optional previousSnapshot from prior output. See README.\nExample values: {\"sources\":[\"TED\",\"UK_CF\"],\"ukLookbackDays\":14,\"maxResults\":100,\"profiles\":[{\"name\":\"IT and software\",\"cpvPrefixes\":[\"72\"],\"minimumLeadDays\":10},{\"name\":\"Software development in Ireland\",\"cpvPrefixes\":[\"722\"],\"buyerCountries\":[\"IRL\"],\"minimumLeadDays\":10}]}",
+          "examples": [
+            {
+              "sources": [
+                "TED",
+                "UK_CF"
+              ],
+              "ukLookbackDays": 14,
+              "maxResults": 100,
+              "profiles": [
+                {
+                  "name": "IT and software",
+                  "cpvPrefixes": [
+                    "72"
+                  ],
+                  "minimumLeadDays": 10
+                },
+                {
+                  "name": "Software development in Ireland",
+                  "cpvPrefixes": [
+                    "722"
+                  ],
+                  "buyerCountries": [
+                    "IRL"
+                  ],
+                  "minimumLeadDays": 10
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "settings"
+      ]
+    },
+    "defaultMaxChargeUsd": 0.05,
+    "timeoutSecs": 120,
+    "memoryMbytes": 512,
+    "pricing": {
+      "model": "PAY_PER_EVENT",
+      "userTier": "FREE",
+      "events": [
+        {
+          "title": "tender report",
+          "description": "One completed tender opportunity report, including coverage, shortlist and reusable monitoring snapshot.",
+          "priceUsd": 0.05
+        }
+      ]
+    }
+  },
+  {
+    "name": "migo-web-evidence",
+    "actorId": "siuDtFKtalL3DahhX",
+    "title": "Migo Web Evidence | Web Fetch to Markdown",
+    "description": "Fetch permitted public web pages as AI-ready Markdown and plain text with source URLs, metadata, links and content hashes. Batch up to 100 URLs with robots.txt checks and duplicate detection. Static pages only; no login or access bypass. $0.35/1,000 successful pages + start fee.",
+    "url": "https://apify.com/national_daystar/migo-web-evidence",
+    "inputSchema": {
+      "title": "Migo Web Evidence",
+      "description": "Convert permitted public web pages to compact Markdown, content hashes and citation-ready source metadata. No login or bypass.",
+      "type": "object",
+      "properties": {
+        "urls": {
+          "title": "Public web page URLs",
+          "type": "array",
+          "description": "**REQUIRED** One to 100 public HTTP(S) URLs. Only submit pages whose content you have permission to process.\nExample values: [{\"url\":\"https://studioamigo.com/\"}]",
+          "items": {
+            "type": "object",
+            "title": "Request list source",
+            "description": "Request list source",
+            "properties": {
+              "url": {
+                "type": "string",
+                "title": "URL",
+                "description": "URL of the request list source"
+              },
+              "method": {
+                "type": "string",
+                "title": "HTTP Method",
+                "description": "HTTP method for the request list source",
+                "enum": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "DELETE",
+                  "PATCH",
+                  "HEAD",
+                  "OPTIONS",
+                  "CONNECT",
+                  "TRACE"
+                ],
+                "default": "GET"
+              },
+              "payload": {
+                "type": "string",
+                "title": "Payload",
+                "description": "Payload for the request list source"
+              },
+              "userData": {
+                "type": "object",
+                "title": "User Data",
+                "description": "User data object. A JSON object with custom user data that will be passed in the userData property of the Request object for each URL",
+                "properties": {}
+              },
+              "headers": {
+                "type": "object",
+                "title": "Headers",
+                "description": "Headers object. A JSON object whose properties and values contain HTTP headers that are sent with the request.",
+                "properties": {}
+              }
+            }
+          },
+          "examples": [
+            {
+              "url": "https://studioamigo.com/"
+            }
+          ],
+          "minItems": 1
+        },
+        "authorizedContent": {
+          "title": "Permission to process content",
+          "type": "boolean",
+          "description": "Confirm you have permission to process these pages and will respect source licences and terms.",
+          "default": false
+        },
+        "maxCharacters": {
+          "title": "Maximum characters per output format",
+          "type": "integer",
+          "description": "Truncate Markdown and plain text to this length and report truncation. Content hash covers normalized visible text.\nExample values: 60000",
+          "default": 60000,
+          "minimum": 1000,
+          "maximum": 60000,
+          "examples": [
+            60000
+          ]
+        }
+      },
+      "required": [
+        "urls"
+      ]
+    },
+    "defaultMaxChargeUsd": 0.05,
+    "timeoutSecs": 180,
+    "memoryMbytes": 128,
+    "pricing": {
+      "model": "PAY_PER_EVENT",
+      "userTier": "FREE",
+      "events": [
+        {
+          "title": "successful page",
+          "description": "One successfully extracted, unique public page with AI-ready text, Markdown and source metadata. Failed and duplicate URLs do not trigger this event.",
+          "priceUsd": 0.00035
+        },
+        {
+          "title": "Actor start",
+          "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+          "priceUsd": 0.0002
+        }
+      ]
+    }
+  },
+  {
+    "name": "migo-knowledge-sync",
+    "actorId": "ya51rithx1ZoNq90E",
+    "title": "Migo Knowledge Sync | RAG Website Change Detection",
+    "description": "Keep AI knowledge bases and RAG indexes fresh from authorized static websites. Detect changed, unchanged, redirected or confirmed removed pages; output source-aware chunks, hashes and incremental JSONL upserts/tombstones. $0.16/1,000 completed page checks + start fee.",
+    "url": "https://apify.com/national_daystar/migo-knowledge-sync",
+    "inputSchema": {
+      "title": "Migo Knowledge Sync",
+      "description": "Synchronize authorized public HTML into citation-ready chunks, with a reproducible manifest and incremental changes.",
+      "type": "object",
+      "properties": {
+        "startUrl": {
+          "title": "Website or documentation root",
+          "type": "string",
+          "description": "**REQUIRED** Only crawl exact host and path subtree, respecting robots.txt and public DNS safety.\nExample values: \"https://studioamigo.com/\"",
+          "maxLength": 2048,
+          "examples": [
+            "https://studioamigo.com/"
+          ]
+        },
+        "authorizedContent": {
+          "title": "Permission to process content",
+          "type": "boolean",
+          "description": "Confirm you have permission to process and reproduce the public pages. Never submit private or login-gated content.",
+          "default": false
+        },
+        "syncKey": {
+          "title": "Optional persistent synchronization key",
+          "type": "string",
+          "description": "Use a unique key per site/configuration to save a manifest in the caller's Actor-owned storage; do not run concurrently with the same key. Leave blank for stateless mode.",
+          "default": "",
+          "maxLength": 64
+        },
+        "previousManifest": {
+          "title": "Previous manifest (stateless mode)",
+          "type": "object",
+          "description": "Paste the prior run MANIFEST JSON when not using a synchronization key.",
+          "nullable": true
+        },
+        "maxPages": {
+          "title": "Maximum page attempts",
+          "type": "integer",
+          "description": "Limits each run. For larger sites split into path subtrees.\nExample values: 60",
+          "default": 60,
+          "minimum": 1,
+          "maximum": 100,
+          "examples": [
+            60
+          ]
+        },
+        "maxSeconds": {
+          "title": "Processing time cap (seconds)",
+          "type": "integer",
+          "description": "Bound network work; partial crawl is reported and never used to infer removals.\nExample values: 145",
+          "default": 145,
+          "minimum": 15,
+          "maximum": 145,
+          "examples": [
+            145
+          ]
+        },
+        "maxCharacters": {
+          "title": "Maximum characters per page",
+          "type": "integer",
+          "description": "Oversized or truncated pages are excluded, without deleting previous chunks.\nExample values: 60000",
+          "default": 60000,
+          "minimum": 1000,
+          "maximum": 60000,
+          "examples": [
+            60000
+          ]
+        },
+        "chunkCharacters": {
+          "title": "Maximum characters per chunk",
+          "type": "integer",
+          "description": "Paragraph-stable chunk boundaries. Use same size with the same state.\nExample values: 1800",
+          "default": 1800,
+          "minimum": 400,
+          "maximum": 4000,
+          "examples": [
+            1800
+          ]
+        },
+        "useSitemap": {
+          "title": "Discover pages from sitemaps",
+          "type": "boolean",
+          "description": "Reads bounded XML sitemaps; falls back to in-scope links.\nExample values: true",
+          "default": true,
+          "examples": [
+            true
+          ]
+        },
+        "forceFull": {
+          "title": "Force full HTTP reads",
+          "type": "boolean",
+          "description": "Periodically disable conditional validators to audit source freshness.",
+          "default": false
+        },
+        "writePatch": {
+          "title": "Export standalone JSONL patch",
+          "type": "boolean",
+          "description": "Creates PATCH.jsonl with all upserts and safe deletion events. Disable to reduce storage; page-level changes remain in the default dataset.\nExample values: true",
+          "default": true,
+          "examples": [
+            true
+          ]
+        }
+      },
+      "required": [
+        "startUrl"
+      ]
+    },
+    "defaultMaxChargeUsd": 0.03,
+    "timeoutSecs": 180,
+    "memoryMbytes": 128,
+    "pricing": {
+      "model": "PAY_PER_EVENT",
+      "userTier": "FREE",
+      "events": [
+        {
+          "title": "completed page check",
+          "description": "Successful page check: new, changed, unchanged or confirmed missing candidate. Failed, duplicate and disallowed URLs are not charged.",
+          "priceUsd": 0.00016
+        },
+        {
+          "title": "Actor start",
+          "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+          "priceUsd": 0.0005
+        }
+      ]
+    }
+  }
+]
+
