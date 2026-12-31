@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kingmandoo-minhyuk/migo-agent-toolkit",
+  "title": "Migo Agent Toolkit",
+  "description": "Apify tools for JSON data validation, CSV, public tenders, web evidence, and incremental RAG sync.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/kingmandoo-minhyuk/migo-agent-toolkit",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/kingmandoo-minhyuk/migo-agent-toolkit/releases/download/v0.1.0/migo-agent-toolkit.mcpb",
+      "fileSha256": "0d3960f90928c42c09a152b2cadf10670b9e7b17d21b1396e39b997df979be88",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
+
