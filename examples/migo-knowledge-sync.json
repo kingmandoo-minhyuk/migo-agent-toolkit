@@ -1,0 +1,9 @@
+{
+  "startUrl": "https://studioamigo.com/",
+  "authorizedContent": true,
+  "maxPages": 5,
+  "maxSeconds": 30,
+  "useSitemap": false,
+  "writePatch": true
+}
+
