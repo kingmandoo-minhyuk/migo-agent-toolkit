@@ -1,0 +1,66 @@
+{
+  "manifest_version": "0.3",
+  "name": "migo-agent-toolkit",
+  "version": "0.1.0",
+  "display_name": "Migo Agent Toolkit",
+  "description": "Five Apify data quality, CSV, tender, web evidence and RAG sync tools with an explicit run budget.",
+  "author": {
+    "name": "Migo Tools",
+    "url": "https://apify.com/national_daystar"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "src/server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/src/server.mjs"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  },
+  "user_config": {
+    "apify_token": {
+      "type": "string",
+      "title": "Your Apify API token",
+      "description": "Token for your own Apify account. Used only to call api.apify.com. Leave blank for free catalog access.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "tools": [
+    {
+      "name": "migo_catalog",
+      "description": "Discover Migo tool schemas"
+    },
+    {
+      "name": "migo_start_run",
+      "description": "Start one authorized capped Apify run"
+    },
+    {
+      "name": "migo_read_run",
+      "description": "Read run status"
+    },
+    {
+      "name": "migo_read_results",
+      "description": "Read completed dataset"
+    },
+    {
+      "name": "migo_read_record",
+      "description": "Read allowlisted output record"
+    }
+  ]
+}
+
