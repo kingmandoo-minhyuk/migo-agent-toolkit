@@ -1,0 +1,48 @@
+{
+  "table": {
+    "rows": [
+      {
+        "sku": "A-01",
+        "name": "Notebook",
+        "price": 3.5,
+        "inStock": true
+      },
+      {
+        "sku": "B-02",
+        "name": "=1+1",
+        "price": 5,
+        "inStock": true
+      },
+      {
+        "sku": "A-01",
+        "name": "Notebook",
+        "price": 3.5,
+        "inStock": true
+      },
+      {
+        "sku": "C-03",
+        "name": "Pencil",
+        "price": 1,
+        "inStock": false
+      }
+    ]
+  },
+  "policy": {
+    "columns": {
+      "item_id": "sku",
+      "item_name": "name",
+      "price": "price"
+    },
+    "filters": [
+      {
+        "field": "inStock",
+        "op": "eq",
+        "value": true
+      }
+    ],
+    "dedupeBy": [
+      "item_id"
+    ]
+  }
+}
+
