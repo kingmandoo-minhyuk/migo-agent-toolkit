@@ -1,6 +1,6 @@
 # Migo Agent Toolkit
 
-Five narrowly scoped Apify Actors for workflows that need reliable, structured data, provenance, bounded cost, and reproducible results. Use the tools directly through Apify MCP or the optional local MCP adapter included here. Apify account and API token required to run paid Actors; discovery and browsing this documentation are free. This repository contains integrations and sample inputs, not the hosted Actors' private source code.
+Five narrowly scoped Apify Actors for workflows that need reliable, structured data, provenance, bounded cost, and reproducible results. Use the tools directly through Apify MCP or the optional local MCP adapter included here. Discovery and browsing this documentation are free. Paid runs require an authorized Apify API credential and budget: typically an account API token, or an eligible prepaid token obtained through Apify's experimental agentic payments. This repository contains integrations and sample inputs, not the hosted Actors' private source code.
 
 | Actor | Use for | Listed pricing (USD, check live Pricing tab) |
 |---|---|---|
@@ -14,7 +14,7 @@ Prices are listing prices, not a guarantee of total cost under every usage patte
 
 ## Quick start: use existing Apify MCP
 
-See [Apify MCP quickstart](https://docs.apify.com/agents/quickstart) to connect your own account. Exact Actor identifiers use the prefix `national_daystar/` (e.g. `national_daystar/migo-knowledge-sync`). Discover the current input contract using `fetch-actor-details`; use `call-actor` only with user-authorized data, scope and budget. Fetch the run result and default dataset after SUCCEEDED. A run ID is not a completed result. Never treat a failed or partial run as complete.
+See [Apify MCP quickstart](https://docs.apify.com/agents/quickstart) to connect your own account. Compatible agents can also use [Apify's experimental agentic payments](https://docs.apify.com/agents/payments) without creating an Apify account: obtain a prepaid token using a supported payment method and pass it to the Apify API or MCP as a bearer credential. All five listed Migo Actors use Limited permissions, which is the permission type Apify supports for prepaid accounts. The minimum prepaid balance is $1, with a hard spending cap, a 14-day expiry and no refund of unused balance; this is Apify account credit, not a Migo subscription or fee. Check current terms and obtain the user's authorization before paying or running. Prepaid-token execution through the optional local adapter has not been tested; use Apify's documented direct API or MCP flow for this option. Exact Actor identifiers use the prefix `national_daystar/` (e.g. `national_daystar/migo-knowledge-sync`). Discover the current input contract using `fetch-actor-details`; use `call-actor` only with user-authorized data, scope and budget. Fetch the run result and default dataset after SUCCEEDED. A run ID is not a completed result. Never treat a failed or partial run as complete.
 
 Each [example](examples/) uses the public input schema. The web examples refer to the publisher's public website: replace these URLs with your own lawful, authorized content. Do not set authorizedContent=true merely because a page is accessible. No login, private addresses, attribution bypass, or protected audio/video.
 
@@ -22,7 +22,7 @@ Each [example](examples/) uses the public input schema. The web examples refer t
 
 - [Data quality gate](https://apify.com/national_daystar/migo-data-gate/examples/detect-stale-and-incomplete-json-data-for-ai-reports): intentionally stale synthetic data should return HOLD. PASS means only the requested checks passed; it is not verification of external truth.
 - [Table Prep](https://apify.com/national_daystar/migo-table-prep/examples/clean-json-records-into-formula-safe-csv): map inventory columns, remove identical duplicates and excluded items; preserve formula-safe CSV; treat conflicting duplicate keys as HOLD.
-- Tender Radar: shortlist recent authoritative procurement opportunities and save snapshot for later comparison; verify original notice and closing dates before acting.
+- [Tender Radar](https://apify.com/national_daystar/migo-tender-radar/examples/find-it-and-software-public-tenders): shortlist recent authoritative procurement opportunities and save snapshot for later comparison; verify original notice and closing dates before acting.
 - [Web Evidence](https://apify.com/national_daystar/migo-web-evidence/examples/migo-web-evidence-task): capture permitted static pages and their source links. Respect robots.txt, source terms, and reported truncation.
 - [Knowledge Sync](https://apify.com/national_daystar/migo-knowledge-sync/examples/create-a-source-aware-knowledge-index): initialize a source-aware index, then rerun with the prior MANIFEST. Apply PATCH.jsonl in order. Missing rows, interrupted scans, unknown failures or redirects are not deletion proof. Preserve old records on incomplete runs. Two complete direct 404/410 observations are required before a known page removal.
 
